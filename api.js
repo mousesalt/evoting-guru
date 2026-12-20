@@ -38,18 +38,29 @@
     }
   }
 
-  // ---- Supabase RPC helper ----
+// ---- Supabase RPC helper ----
   async function rpc(fnName, params) {
-    const base = String(cfg().SUPABASE_URL).replace(/\/+$/, "");
-    const key = String(cfg().SUPABASE_ANON_KEY).trim();
-    const res = await fetch(`${base}/rest/v1/rpc/${fnName}`, {
+    const base = String(cfg().SUPABASE_URL || "")
+      .trim()
+      .replace(/\/rest\/v1(\/.*)?$/i, "")
+      .replace(/\/+$/, "");
+    const key = String(cfg().SUPABASE_ANON_KEY || "").trim();
+    const cleanFn = String(fnName || "").trim().replace(/^\/+/, "");
+    const url = `${base}/rest/v1/rpc/${cleanFn}`;
+
+    const headers = {
+      "Content-Type": "application/json",
+      "apikey": key,
+      "Prefer": "return=representation"
+    };
+    // Publishable key (sb_publishable_...) bukan JWT; cukup lewat header apikey.
+    if (key && !key.startsWith("sb_publishable_")) {
+      headers["Authorization"] = `Bearer ${key}`;
+    }
+
+    const res = await fetch(url, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": key,
-        "Authorization": `Bearer ${key}`,
-        "Prefer": "return=representation"
-      },
+      headers,
       body: JSON.stringify(params || {})
     });
 
@@ -58,6 +69,9 @@
       try {
         const err = await res.json();
         msg = err.message || err.hint || err.details || msg;
+        if (err.code === "PGRST125") {
+          msg = `${msg} (URL: ${url})`;
+        }
       } catch (_) {}
       return { ok: false, error: msg };
     }
