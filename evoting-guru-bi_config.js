@@ -13,8 +13,8 @@
  * browser) agar Anda dapat mencoba seluruh fitur sebelum hosting.
  */
 window.EVOTING_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://bopahgaytntmmupzxdsu.supabase.co/rest/v1/", 
+  SUPABASE_ANON_KEY: "sb_publishable_3PCXsqqy0dV_YYtYnT6rZw_kmorHwCo",
 
   // Identitas default sekolah (dapat diubah juga melalui menu Pengaturan Admin)
   SCHOOL_NAME: "SMKS BP Sirajul Huda Al-Aziziyah",
