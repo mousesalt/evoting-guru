@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting Guru Bahasa Indonesia — SMKS BP Sirajul Huda Al-Aziziyah</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Mode Status Banner -->
+  <div id="mode-banner" class="mode-banner no-print">
+    <span id="mode-banner-text">Memuat konfigurasi sistem...</span>
+    <div id="mode-banner-actions"></div>
+  </div>
+
+  <!-- ============================ HALAMAN LOGIN ============================ -->
+  <section id="login-view" class="login-page">
+    <div class="login-wrapper">
+      <div class="login-hero">
+        <div>
+          <div class="school-brand">
+            <div class="brand-logo" id="login-logo-box"></div>
+            <div>
+              <div class="brand-title" id="login-school-name">SMKS BP Sirajul Huda Al-Aziziyah</div>
+              <div class="brand-sub" id="login-school-npsn">NPSN: 69978381 • Kabupaten Pidie, Aceh</div>
+            </div>
+          </div>
+
+          <div class="login-hero-copy">
+            <h1 id="login-election-title">E-Voting Pemilihan Guru Bahasa Indonesia</h1>
+            <p id="login-election-period">Pemungutan suara elektronik secara langsung, umum, bebas, rahasia, jujur, dan adil (LUBER JURDIL) oleh unsur pimpinan sekolah.</p>
+          </div>
+
+          <div class="login-illustration" aria-hidden="true">
+            <svg viewBox="0 0 320 155" width="290" xmlns="http://www.w3.org/2000/svg">
+              <rect x="75" y="72" width="170" height="72" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+              <rect x="115" y="72" width="90" height="10" rx="4" fill="#0f3f3c"/>
+              <rect x="128" y="20" width="64" height="58" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" transform="rotate(-6 160 50)"/>
+              <line x1="140" y1="36" x2="178" y2="32" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+              <line x1="141" y1="46" x2="174" y2="42" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M152 58 L158 64 L172 50" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="160" cy="112" r="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M152 112 L158 118 L170 105" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="48" cy="54" r="14" fill="rgba(255,255,255,0.18)"/>
+              <path d="M24 98 C24 78, 72 78, 72 98" fill="rgba(255,255,255,0.18)"/>
+              <circle cx="272" cy="54" r="14" fill="rgba(255,255,255,0.18)"/>
+              <path d="M248 98 C248 78, 296 78, 296 98" fill="rgba(255,255,255,0.18)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="login-stats">
+          <div class="login-stat-box">
+            <strong id="login-stat-kandidat">2</strong>
+            <span>Kandidat Guru</span>
+          </div>
+          <div class="login-stat-box">
+            <strong id="login-stat-pemilih">5</strong>
+            <span>Hak Suara (Ganjil)</span>
+          </div>
+          <div class="login-stat-box">
+            <strong>1×</strong>
+            <span>Suara / Pimpinan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <h2>Selamat Datang di E-Voting</h2>
+        <p class="lead">Silakan masuk menggunakan akun Pemilih (Kepala Sekolah / Wakil Kepala Sekolah) atau akun Admin Panitia.</p>
+
+        <div id="login-error" class="alert-box alert-error hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" class="form-control" placeholder="Contoh: kepsek / waka_kurikulum / admin" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input id="login-password" type="password" class="form-control" placeholder="Masukkan password Anda" autocomplete="current-password" />
+              <button type="button" id="toggle-pw-btn" class="pw-toggle">Lihat</button>
+            </div>
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block" style="padding: 11px 16px; font-size: 0.95rem;">
+            Masuk ke Sistem
+          </button>
+        </form>
+
+        <div id="demo-creds-box" class="demo-creds hidden">
+          <strong>Akun Uji Coba (Mode Simulasi Lokal):</strong>
+          <div class="demo-creds-grid">
+            <button type="button" class="demo-pill" data-demo-user="admin" data-demo-pass="admin"><strong>Admin:</strong> admin / admin</button>
+            <button type="button" class="demo-pill" data-demo-user="kepsek" data-demo-pass="vote123"><strong>Kepsek:</strong> kepsek / vote123</button>
+            <button type="button" class="demo-pill" data-demo-user="waka_kurikulum" data-demo-pass="vote123"><strong>Waka Kur:</strong> waka_kurikulum</button>
+            <button type="button" class="demo-pill" data-demo-user="waka_kesiswaan" data-demo-pass="vote123"><strong>Waka Sis:</strong> waka_kesiswaan</button>
+            <button type="button" class="demo-pill" data-demo-user="waka_sarpras" data-demo-pass="vote123"><strong>Waka Sar:</strong> waka_sarpras</button>
+            <button type="button" class="demo-pill" data-demo-user="waka_humas" data-demo-pass="vote123"><strong>Waka Hum:</strong> waka_humas</button>
+          </div>
+          <div style="margin-top:6px;font-size:0.73rem;color:#64748b;">Klik akun di atas untuk mengisi otomatis. Password pemilih simulasi: <code>vote123</code>.</div>
+        </div>
+      </div>
+    </div>
+    <footer class="app-footer">
+      <span id="login-footer-address">Jl. Tibang – Krueng Raya Km. 1,6, Gampong Seukeumbrok – Utue, Kec. Pidie, Kab. Pidie, Aceh 24151</span>
+    </footer>
+  </section>
+
+  <!-- ============================ APLIKASI UTAMA ============================ -->
+  <div id="app-view" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop no-print"></div>
+
+    <aside id="sidebar" class="sidebar no-print">
+      <div class="sidebar-head">
+        <div class="sidebar-logo" id="sidebar-logo-box"></div>
+        <div style="min-width:0;">
+          <div class="sidebar-brand-name" id="sidebar-school-name">SMKS BP Sirajul Huda</div>
+          <div class="sidebar-brand-tag">E-Voting Guru BI</div>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Menu Utama"></nav>
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-meta">
+            <strong id="user-display-name">Pengguna</strong>
+            <span id="user-display-role">Jabatan</span>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.22);">
+          Keluar / Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button id="hamburger-btn" type="button" class="hamburger" aria-label="Buka Menu">&#9776;</button>
+          <div style="min-width:0;">
+            <h1 class="page-title" id="topbar-title">Dashboard</h1>
+            <div class="page-sub" id="topbar-subtitle">SMKS BP Sirajul Huda Al-Aziziyah • TA 2026/2027</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-status-badge" class="badge badge-success">Aktif</span>
+          <button id="refresh-btn" type="button" class="btn btn-secondary btn-sm" title="Muat Ulang Data">Segarkan</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content"></main>
+
+      <footer class="app-footer no-print">
+        <span id="app-footer-text">Sistem E-Voting Guru Bahasa Indonesia • SMKS BP Sirajul Huda Al-Aziziyah (NPSN: 69978381) • Hosted on GitHub Pages &amp; Supabase</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL GLOBAL ============================ -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Detail</h3>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./data-seed.js"></script>
+  <script src="./xlsx-export.js"></script>
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
