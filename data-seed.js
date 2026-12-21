@@ -49,15 +49,15 @@ window.EVOTING_DEMO_SEED = {
       tugas_tambahan: "Wali Kelas XI TB / XII TB-2 (arsip)",
       domisili: "Gampong Pasi Rawa, Kec. Kota Sigli, Kab. Pidie",
       visi: "Mewujudkan pembelajaran Bahasa Indonesia yang komunikatif, berkarakter Islami, dan adaptif terhadap kebutuhan literasi vokasi siswa SMK.",
-      misi: "Mengintegrasikan teks kejuruan (Tata Busana & DKV) dalam pembelajaran Bahasa Indonesia.
+      misi: `Mengintegrasikan teks kejuruan (Tata Busana & DKV) dalam pembelajaran Bahasa Indonesia.
 Meningkatkan budaya literasi membaca, menulis, dan berbicara profesional siswa.
-Melaksanakan asesmen berbasis pemahaman inferensial dan evaluasi kritis.",
-      program_kerja: "Program Pojok Literasi & Jurnal Karya Siswa Bulanan.
+Melaksanakan asesmen berbasis pemahaman inferensial dan evaluasi kritis.`,
+      program_kerja: `Program Pojok Literasi & Jurnal Karya Siswa Bulanan.
 Klinik Penulisan Laporan PKL dan Surat Resmi Dunia Kerja.
-Pembinaan Debat, Pidato, dan Jurnalistik Sekolah.",
-      pengalaman: "Guru Bahasa Indonesia SMKS BP Sirajul Huda Al-Aziziyah (arsip TA 2021/2022–2023/2024).
+Pembinaan Debat, Pidato, dan Jurnalistik Sekolah.`,
+      pengalaman: `Guru Bahasa Indonesia SMKS BP Sirajul Huda Al-Aziziyah (arsip TA 2021/2022–2023/2024).
 Pengampu kelas XII TB-1, XII TB-2, dan XII MT (UAS Genap 2023/2024).
-Wali Kelas XII TB-2 (TA 2022/2023) dan XI TB (SK Ganjil 2023/2024).",
+Wali Kelas XII TB-2 (TA 2022/2023) dan XI TB (SK Ganjil 2023/2024).`,
       skor_observasi: null,
       catatan_admin: "Data bersumber dari arsip SK Pembagian Tugas & Profil Guru TA 2022/2023–2023/2024. Beban mengajar 16 JP pada SK Genap 2021/2022; silakan perbarui nilai terbaru melalui panel Admin.",
       data_tambahan: [
@@ -85,15 +85,15 @@ Wali Kelas XII TB-2 (TA 2022/2023) dan XI TB (SK Ganjil 2023/2024).",
       tugas_tambahan: "Wali Kelas XI TB (arsip Des 2023)",
       domisili: "Gampong Pukat, Kec. Pidie, Kab. Pidie",
       visi: "Membangun generasi SMK yang cakap berbahasa, beretika dalam berkomunikasi, serta mampu menghasilkan karya sastra dan laporan ilmiah yang bermutu.",
-      misi: "Menyelaraskan capaian pembelajaran Bahasa Indonesia dengan kompetensi TKA dan dunia industri.
+      misi: `Menyelaraskan capaian pembelajaran Bahasa Indonesia dengan kompetensi TKA dan dunia industri.
 Menghidupkan pembelajaran kontekstual berbasis proyek teks prosedur dan laporan observasi.
-Memberikan pendampingan intensif bagi peserta didik dalam literasi dan tata bahasa baku.",
-      program_kerja: "Pelatihan Penulisan Teks Prosedur & Laporan Hasil Observasi Berbasis Jurusan.
+Memberikan pendampingan intensif bagi peserta didik dalam literasi dan tata bahasa baku.`,
+      program_kerja: `Pelatihan Penulisan Teks Prosedur & Laporan Hasil Observasi Berbasis Jurusan.
 Antologi Puisi dan Cerpen Karya Peserta Didik Tahunan.
-Bank Soal & Latihan Terstandar Persiapan TKA Bahasa Indonesia.",
-      pengalaman: "Guru Bahasa Indonesia SMKS BP Sirajul Huda Al-Aziziyah (terdata Dapodik sejak 2018).
+Bank Soal & Latihan Terstandar Persiapan TKA Bahasa Indonesia.`,
+      pengalaman: `Guru Bahasa Indonesia SMKS BP Sirajul Huda Al-Aziziyah (terdata Dapodik sejak 2018).
 Mengampu seluruh rombel kelas X–XII TB dan MT dengan beban 20 JP/minggu (SK Ganjil 2023/2024).
-Terdaftar pada pengajuan Honorarium Provinsi Form G2 (2023) dengan 24 JP/minggu.",
+Terdaftar pada pengajuan Honorarium Provinsi Form G2 (2023) dengan 24 JP/minggu.`,
       skor_observasi: null,
       catatan_admin: "Data bersumber dari arsip SK Ganjil/Genap 2023/2024 & Form G2 Honor Provinsi 2023. Silakan lengkapi skor wawancara/microteaching melalui panel Admin.",
       data_tambahan: [

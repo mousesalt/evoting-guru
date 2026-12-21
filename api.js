@@ -298,6 +298,35 @@
       return { ok: true, kode_bukti: kode, waktu_memilih: nowIso, message: "Suara Anda berhasil disimpan secara rahasia." };
     },
 
+    async micro(guru, skor, catatan) {
+      if (isSupabaseConfigured()) {
+        return rpc("mt_micro", { p_token: getToken(), p_guru: guru || null, p_skor: skor || null, p_catatan: catatan || null });
+      }
+      const db = loadDemoDb();
+      const u = demoFindSessionUser(db, getToken());
+      if (!u) return { ok: false, error: "Sesi berakhir." };
+      db.micro = db.micro || [];
+      if (guru) {
+        db.micro = db.micro.filter(r => !(r.penilai_id === u.id && r.guru_id === guru));
+        db.micro.push({ penilai_id: u.id, guru_id: guru, skor, catatan });
+        saveDemoDb(db);
+      }
+      return { ok: true, rows: db.micro.filter(r => u.role === "admin" || r.penilai_id === u.id) };
+    },
+
+    async microReset(penilai, guru) {
+      if (isSupabaseConfigured()) {
+        return rpc("mt_reset", { p_token: getToken(), p_penilai: penilai || null, p_guru: guru || null });
+      }
+      const db = loadDemoDb();
+      const u = demoFindSessionUser(db, getToken());
+      if (!u || u.role !== "admin") return { ok: false, error: "Akses ditolak." };
+      const lama = db.micro || [];
+      db.micro = lama.filter(r => (penilai && r.penilai_id !== penilai) || (guru && r.guru_id !== guru));
+      saveDemoDb(db);
+      return { ok: true, jumlah: lama.length - db.micro.length };
+    },
+
     async saveKandidat(payload) {
       const token = getToken();
       if (isSupabaseConfigured()) {
