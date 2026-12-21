@@ -141,7 +141,8 @@
     const txt = $("mode-banner-text");
     const acts = $("mode-banner-actions");
     if (window.EvotingAPI.isLive()) {
-      banner.classList.add("live");
+      banner.classList.add("hidden");
+      return;
       txt.innerHTML = "<strong>Terhubung ke Supabase Live</strong> — Data tersimpan aman di PostgreSQL dengan RLS &amp; RPC.";
       acts.innerHTML = "";
     } else {
@@ -165,7 +166,6 @@
     $("app-view").classList.add("hidden");
     $("login-view").classList.remove("hidden");
     $("login-error").classList.add("hidden");
-    $("demo-creds-box").classList.toggle("hidden", window.EvotingAPI.isLive());
 
     const cfg = window.EVOTING_CONFIG || {};
     applyBrandLogo($("login-logo-box"), 40);
@@ -209,7 +209,7 @@
     $("user-display-name").textContent = state.user.nama_lengkap;
     $("user-display-role").textContent = state.user.role === "admin" ? "Admin Panitia" : (state.user.jabatan || "Pemilih");
     $("user-avatar").textContent = initials(state.user.nama_lengkap);
-    $("app-footer-text").textContent = `Sistem E-Voting ${state.pengaturan.judul_pemilihan} • ${state.pengaturan.nama_sekolah} (NPSN: ${state.pengaturan.npsn}) • GitHub Pages & Supabase`;
+    $("app-footer-text").textContent = `Sistem E-Voting ${state.pengaturan.judul_pemilihan} • ${state.pengaturan.nama_sekolah} (NPSN: ${state.pengaturan.npsn})`;
 
     const phase = votingPhase(state.pengaturan);
     const badge = $("topbar-status-badge");
@@ -273,6 +273,7 @@
         ${navItem("admin_jadwal", "&#128197;", "Data Daftar Vote &amp; Jadwal")}
         <div class="nav-section">Pemungutan Suara</div>
         ${navItem("admin_ballotbox", "&#128499;", "Kotak Suara")}
+        ${navItem("micro", "&#127891;", "Rekap Micro Teaching")}
         ${navItem("admin_quickcount", "&#128200;", "Hitung Cepat")}
         <div class="nav-section">Laporan &amp; Ekspor</div>
         ${navItem("admin_laporan", "&#128196;", "Laporan &amp; Berita Acara")}
@@ -281,6 +282,7 @@
       html += `
         <div class="nav-section">Menu Pemilih</div>
         ${navItem("voter_ballot", "&#128499;", "Bilik Pemilihan")}
+        ${navItem("micro", "&#127891;", "Nilai Micro Teaching")}
         ${navItem("voter_candidates", "&#128105;&#8205;&#127979;", "Profil &amp; Data Kandidat")}
         ${state.can_see_results ? navItem("voter_results", "&#128200;", "Hasil Perolehan Suara") : ""}
       `;
@@ -433,6 +435,10 @@
     if (!isSilent && countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
 
     switch (activeTab) {
+      case "micro":
+        $("topbar-title").textContent = "Micro Teaching Guru Baru";
+        window.MicroTeaching.render(main, state, toast);
+        break;
       case "voter_ballot":
         $("topbar-title").textContent = "Bilik Pemilihan";
         main.innerHTML = viewVoterBallot();
@@ -1691,13 +1697,6 @@
       inp.type = show ? "text" : "password";
       $("toggle-pw-btn").textContent = show ? "Sembunyi" : "Lihat";
     };
-
-    document.querySelectorAll("[data-demo-user]").forEach(btn => {
-      btn.onclick = () => {
-        $("login-username").value = btn.dataset.demoUser;
-        $("login-password").value = btn.dataset.demoPass;
-      };
-    });
 
     $("login-form").onsubmit = async (e) => {
       e.preventDefault();
