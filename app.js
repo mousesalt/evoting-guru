@@ -1,8 +1,3 @@
-/**
- * Aplikasi Utama E-Voting Pemilihan Guru Bahasa Indonesia
- * SMKS BP Sirajul Huda Al-Aziziyah (NPSN: 69978381)
- * 100% Vanilla JavaScript (Zero CDN, Zero Framework)
- */
 (function () {
   const RECEIPT_PREFIX = "evoting_sida_receipt_";
   const DONUT_COLORS = ["#0f766e", "#d97706", "#0284c7", "#7c3aed", "#dc2626", "#16a34a"];
@@ -273,6 +268,7 @@
         ${navItem("admin_jadwal", "&#128197;", "Data Daftar Vote &amp; Jadwal")}
         <div class="nav-section">Pemungutan Suara</div>
         ${navItem("admin_ballotbox", "&#128499;", "Kotak Suara")}
+        ${navItem("admin_mt_jadwal", "&#128197;", "Jadwal Micro Teaching")}
         ${navItem("micro", "&#127891;", "Rekap Micro Teaching")}
         ${navItem("admin_quickcount", "&#128200;", "Hitung Cepat")}
         <div class="nav-section">Laporan &amp; Ekspor</div>
@@ -435,6 +431,10 @@
     if (!isSilent && countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
 
     switch (activeTab) {
+      case "admin_mt_jadwal":
+        $("topbar-title").textContent = "Jadwal Micro Teaching";
+        window.JadwalMicro.render(main, state, toast);
+        break;
       case "micro":
         $("topbar-title").textContent = "Micro Teaching Guru Baru";
         window.MicroTeaching.render(main, state, toast);
