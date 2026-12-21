@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Voting Guru Bahasa Indonesia — SMKS BP Sirajul Huda Al-Aziziyah</title>
+  <title>E-Voting Guru — SMKS BP Sirajul Huda Al-Aziziyah</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -29,25 +29,8 @@
           </div>
 
           <div class="login-hero-copy">
-            <h1 id="login-election-title">E-Voting Pemilihan Guru Bahasa Indonesia</h1>
+            <h1 id="login-election-title">E-Voting Pemilihan Guru</h1>
             <p id="login-election-period">Pemungutan suara elektronik secara langsung, umum, bebas, rahasia, jujur, dan adil (LUBER JURDIL) oleh unsur pimpinan sekolah.</p>
-          </div>
-
-          <div class="login-illustration" aria-hidden="true">
-            <svg viewBox="0 0 320 155" width="290" xmlns="http://www.w3.org/2000/svg">
-              <rect x="75" y="72" width="170" height="72" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-              <rect x="115" y="72" width="90" height="10" rx="4" fill="#0f3f3c"/>
-              <rect x="128" y="20" width="64" height="58" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" transform="rotate(-6 160 50)"/>
-              <line x1="140" y1="36" x2="178" y2="32" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
-              <line x1="141" y1="46" x2="174" y2="42" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M152 58 L158 64 L172 50" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="160" cy="112" r="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="2"/>
-              <path d="M152 112 L158 118 L170 105" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="48" cy="54" r="14" fill="rgba(255,255,255,0.18)"/>
-              <path d="M24 98 C24 78, 72 78, 72 98" fill="rgba(255,255,255,0.18)"/>
-              <circle cx="272" cy="54" r="14" fill="rgba(255,255,255,0.18)"/>
-              <path d="M248 98 C248 78, 296 78, 296 98" fill="rgba(255,255,255,0.18)"/>
-            </svg>
           </div>
         </div>
 
@@ -89,19 +72,6 @@
             Masuk ke Sistem
           </button>
         </form>
-
-        <div id="demo-creds-box" class="demo-creds hidden">
-          <strong>Akun Uji Coba (Mode Simulasi Lokal):</strong>
-          <div class="demo-creds-grid">
-            <button type="button" class="demo-pill" data-demo-user="admin" data-demo-pass="admin"><strong>Admin:</strong> admin / admin</button>
-            <button type="button" class="demo-pill" data-demo-user="kepsek" data-demo-pass="vote123"><strong>Kepsek:</strong> kepsek / vote123</button>
-            <button type="button" class="demo-pill" data-demo-user="waka_kurikulum" data-demo-pass="vote123"><strong>Waka Kur:</strong> waka_kurikulum</button>
-            <button type="button" class="demo-pill" data-demo-user="waka_kesiswaan" data-demo-pass="vote123"><strong>Waka Sis:</strong> waka_kesiswaan</button>
-            <button type="button" class="demo-pill" data-demo-user="waka_sarpras" data-demo-pass="vote123"><strong>Waka Sar:</strong> waka_sarpras</button>
-            <button type="button" class="demo-pill" data-demo-user="waka_humas" data-demo-pass="vote123"><strong>Waka Hum:</strong> waka_humas</button>
-          </div>
-          <div style="margin-top:6px;font-size:0.73rem;color:#64748b;">Klik akun di atas untuk mengisi otomatis. Password pemilih simulasi: <code>vote123</code>.</div>
-        </div>
       </div>
     </div>
     <footer class="app-footer">
@@ -154,7 +124,7 @@
       <main id="main-content" class="content"></main>
 
       <footer class="app-footer no-print">
-        <span id="app-footer-text">Sistem E-Voting Guru Bahasa Indonesia • SMKS BP Sirajul Huda Al-Aziziyah (NPSN: 69978381) • Hosted on GitHub Pages &amp; Supabase</span>
+        <span id="app-footer-text">Sistem E-Voting Guru • SMKS BP Sirajul Huda Al-Aziziyah (NPSN: 69978381)</span>
       </footer>
     </div>
   </div>
@@ -175,6 +145,8 @@
   <script src="./data-seed.js"></script>
   <script src="./xlsx-export.js"></script>
   <script src="./api.js"></script>
+  <script src="./micro.js"></script>
+  <script src="./jadwal.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
